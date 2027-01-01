@@ -1,0 +1,18 @@
+Only when child class overridden method throws checked exception then parent class method should throws either same
+exception or its parent class exception
+
+P-> m() throws Exception or Throwable
+C-> m() throws Exception then parent should either throws 'Exception' or it parent class exception which is here
+'Throwable'.
+
+P-> m() throws IOException or Exception or Throwable
+C-> m() throws IOException then parent should either throws 'IOException' or it parent class exception which is here
+'Exception' or 'Throwable'.
+
+P-> m() throws FileNotFoundException or IOException or Exception or Throwable
+C-> m() throws FileNotFoundException then parent should either throws 'FileNotFoundException' or it parent class
+exception which is here 'IOException' or 'Exception' or 'Throwable'.
+
+P-> m() throws IOException or Exception or Throwable
+C-> m() throws AnyException then parent should either throws any exception or not.
+

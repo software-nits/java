@@ -1,0 +1,146 @@
+
+Java backend: Walmart: Bengaluru
+ Difference between SQL and NoSQL
+ Advantage of NoSQL database over SQL
+ Kafka client? How it will react for multiple request
+ How Kafka messaging queue will work.
+ Factory method and abstract factory method.
+ Interface and abstract class difference real time.
+ Difference between Kafka consumer group and Kafka consumer
+ SQL query
+ Second max marks of each student.
+8878440022
+
+
+Problem Solving questions:
+ Int array like {8,5,7,6,31,21} sum of two numbers is 13 and write the algorithm, what will be the time
+complexity. Can we optimize it further.
+ Time Complexity in 5X5 increasing Matrix
+Integer Int
+5, 13, 21, 32, 40
+8, 15, 25, 34, 42
+10, 16, 27, 35,45
+11, 18, 29, 39, 48
+12, 20, 31, 43, 50
+if you observe row and column both are increasing, you need to find 29 and provide the Time complexity.
+what will be the time complexity for n*n matrix.
+what logic and approach you will choose? And why?
+Is there any better way to optimize.
+write the logic and run.
+ Find element which occurred more than once in an array of int.
+Array int (1, 2, 3, 1, 2) output would be 1
+
+3) Design Shipment Tracking system- Need excepted shipment arrival timings
+Software Developer (Backend-web)
+1. Annotations in Spring boot
+2. Difference between HashMap and hash table.
+3. Time complexity of HashMap and Hash table
+4. Gave couple of coding problems
+To find element for Binary tree.
+(Backend-web)
+1) Oops principles
+2) Spring Boot Rest services, with layers like dao and service layer
+
+Data structures and algo program
+1) program to Detect the cycle in Linked list
+2) Balanced brackets program
+3) the largest sum of a subarray
+More scenario-based questions.
+ Difference between Jason and XML
+ Deployment strategies when QA part is done.
+ connectivity with Database?
+ make a change a schema? how do you go about it (Alter Table)
+ system design: spring advantage, disadvantage.,.,
+ SQL, spring boot, microservice.
+ negative scenarios, how will design outlook application, calendar meeting.
+ Reading data, performance issue, modified it, more scenarios.
+
+Few more Question for Software Engineer
+1. Linked list reversal.
+2. To find the number of pairs in an array of integers with a difference k.
+3. Get the values from a tree in a specific order (breadth first search)
+4. Problem with Binary Search
+ The question was to find the target within the dictionary. For example: {4,2,3...} then find target 10 in the
+dictionary.
+5. Algorithm questions.
+ Valid parentheses
+ Change a binary tree so that every node stores the sum of all nodes on the left side.
+6. Algorithm question, a question about RESTful APIs, and a question about SQL.
+ Median of Two Sorted Arrays (Algorithm)
+ Second Highest Salary (SQL)
+
+QE 
+1) service testing API, which tool you utilized
+2) Difference between diff between HTTP CAT and post
+3) Basic problem on Permutations of arrayJava backend: Walmart: Bengaluru
+ Difference between SQL and NoSQL
+ Advantage of NoSQL database over SQL
+ Kafka client? How it will react for multiple request
+ How Kafka messaging queue will work.
+ Factory method and abstract factory method.
+ Interface and abstract class difference real time.
+ Difference between Kafka consumer group and Kafka consumer
+ SQL query
+ Second max marks of each student.
+
+Problem Solving questions:
+ Int array like {8,5,7,6,31,21} sum of two numbers is 13 and write the algorithm, what will be the time
+complexity. Can we optimize it further.
+ Time Complexity in 5X5 increasing Matrix
+Integer Int
+5, 13, 21, 32, 40
+8, 15, 25, 34, 42
+10, 16, 27, 35,45
+11, 18, 29, 39, 48
+12, 20, 31, 43, 50
+if you observe row and column both are increasing, you need to find 29 and provide the Time complexity.
+what will be the time complexity for n*n matrix.
+what logic and approach you will choose? And why?
+Is there any better way to optimize.
+write the logic and run.
+ Find element which occurred more than once in an array of int.
+Array int (1, 2, 3, 1, 2) output would be 1
+
+3) Design Shipment Tracking system- Need excepted shipment arrival timings
+Software Developer (Backend-web)
+1. Annotations in Spring boot
+2. Difference between HashMap and hash table.
+3. Time complexity of HashMap and Hash table
+4. Gave couple of coding problems
+To find element for Binary tree.
+(Backend-web)
+1) Oops principles
+2) Spring Boot Rest services, with layers like dao and service layer
+
+Data structures and algo program
+1) program to Detect the cycle in Linked list
+2) Balanced brackets program
+3) the largest sum of a subarray
+More scenario-based questions.
+ Difference between Jason and XML
+ Deployment strategies when QA part is done.
+ connectivity with Database?
+ make a change a schema? how do you go about it (Alter Table)
+ system design: spring advantage, disadvantage.,.,
+ SQL, spring boot, microservice.
+ negative scenarios, how will design outlook application, calendar meeting.
+ Reading data, performance issue, modified it, more scenarios.
+
+Few more Question for Software Engineer
+1. Linked list reversal.
+2. To find the number of pairs in an array of integers with a difference k.
+3. Get the values from a tree in a specific order (breadth first search)
+4. Problem with Binary Search
+ The question was to find the target within the dictionary. For example: {4,2,3...} then find target 10 in the
+dictionary.
+5. Algorithm questions.
+ Valid parentheses
+ Change a binary tree so that every node stores the sum of all nodes on the left side.
+6. Algorithm question, a question about RESTful APIs, and a question about SQL.
+ Median of Two Sorted Arrays (Algorithm)
+ Second Highest Salary (SQL)
+
+QE 
+1) service testing API, which tool you utilized
+2) Difference between diff between HTTP CAT and post
+3) Basic problem on Permutations of array

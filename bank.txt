@@ -1,0 +1,2 @@
+bank1 = bank one
+bank2 = bank two

@@ -1,0 +1,24 @@
+How would you ensure that a scheduled task runs only once across multiple instances of a microservice?
+
+To ensure only one instance of a scheduler runs in a microservices architecture, you must implement
+a mechanism that coordinates between distributed replicas to prevent duplicate task execution
+
+1. Distributed Locking with ShedLock
+ShedLock is a common library for Spring Boot applications that ensures a scheduled task runs at most once at a time.
+
+How it works: It uses a shared database (e.g., MySQL, PostgresSQL) or in-memory store (e.g., Redis)
+to record the status of a job.
+Configuration: Use the @SchedulerLock annotation on your task methods to specify a unique name and lock duration.
+Safety: Define lockAtMostFor to release the lock if an instance crashes, and lockAtLeastFor to prevent
+multiple runs if clocks are out of sync.
+
+2. Clustered Schedulers (e.g., Quartz)
+Quartz Scheduler supports a cluster mode designed for high availability.
+
+How it works: Multiple instances share the same database (JobStore).
+Management: The database acts as the central coordinator, using its internal locking to ensure that
+only one instance picks up a specific job at a time.
+
+
+JP Morgan Interview Question:
+how to

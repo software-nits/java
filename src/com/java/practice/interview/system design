@@ -1,0 +1,30 @@
+Problem Statement
+During a large sale event (e.g., BBD), you need to design a backend service that powers personalized offers on the product page.
+For every request, the system should return a list of applicable offers (e.g., bank discounts, EMI offers, cashback) for a given:
+user_id, product_id
+The applicable offers depend on:
+User eligibility (e.g., card type, past behavior)
+Active campaigns
+
+Constraints
+User eligibility is fetched from an external service (Service Y):
+Max capacity: ~3K QPS
+Cannot be scaled
+Active campaigns:
+Stored in a MySQL database
+Frequently updated during the sale (campaigns can start/stop or change rules)
+Can affect a large number of products
+Traffic:
+The system must handle ~100K QPS
+Data characteristics:
+Offers and eligibility rules change frequently
+
+
+Map(key, Value): UserId
+{ cardType: debit/credit,
+,pastPurchasedAmount: 100k
+
+}
+
+
+calculateActiveUserSpecifcCampaigns(Map(key, Value): UserId, activeCampigns: Product): applicable campaigns:

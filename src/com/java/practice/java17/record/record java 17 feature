@@ -1,0 +1,4 @@
+Record is used for class which have to carry only data.
+All fields defined in record by default private and final.
+So that we can initialise all fields using constructor and access using field name method.
+Its having all args constructor, toString, equals and hashCode method implementations.

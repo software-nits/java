@@ -1,0 +1,13 @@
+After outer method first lock.lock() method called and inside that when inner method called and that try to lock again
+then its looks like its going to be in dead lock situation but ReentrantLock have capability to lock multiple times and
+in that order its need to be unlock also.
+
+
+
+ReentrantLock is reentrant: the same thread can acquire the same lock multiple times. Internally ReentrantLock keeps a
+hold count per owning thread — each call to lock() increments the count, each unlock() decrements it, and the lock is
+actually released only when the count reaches zero.
+
+In my code this is exactly what happens: outerMethod acquires the lock and then calls innerMethod, which acquires the
+lock again on the same thread. Because the thread already owns the lock, the second lock() call succeeds immediately
+instead of deadlocking.

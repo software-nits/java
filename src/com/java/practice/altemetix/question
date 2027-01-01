@@ -1,0 +1,24 @@
+Logistics & Delivery Management
+You are developing a Logistics Delivery Tracking System.
+
+Delivery Details:
+
+- deliveryId
+- customerId
+- deliveryAgent
+- city
+- distanceKm
+- deliveryTimeHours
+- deliveryStatus
+- deliveryCost
+- customerRating
+- vehicleType
+
+Operations:
+
+1. Calculate the cost per kilometer for every completed delivery and identify deliveries where the cost per kilometer is above the overall average.
+
+2. Group deliveries by delivery agent and calculate total distance travelled and average customer rating.
+
+3. Identify the top 3 delivery agents based on a score calculated as average rating × number of completed deliveries.
+Java 8

@@ -1,0 +1,13 @@
+Why Big Apps Never Query the DB for Usernames
+With 20 crore users, a DB check on every keystroke is too slow and too expensive. The answer is Bloom Filters: a long
+bit array + hash functions that tell you "definitely not taken" or "maybe taken" in microseconds.
+to check any username exist or not in DB where DB size is huge (20 crore)
+use bloom filters where a array of bit with size n is created with initial value as 0 and h number of hashing function
+to get hash value from each hash function and store for that corresponding number 1 in array
+when we want to check any username exist or not we will get hash value from each hash function and check for that
+corresponding number in array if any one is 0 then it is sure that username does not exist in DB and we can allow to
+create new username if all are 1 then it is possible that username exist in DB and in that case we will check in DB for
+that username if it exist then we will not allow to create new username and if it does not exist then we will allow to 
+create new username and also we will update the bloom filter array with that username
+
+

@@ -1,0 +1,33 @@
+question from project
+
+why kafka is used to send notification
+
+Kafka is used to send notifications because it is a distributed streaming platform that allows for high-throughput,
+low-latency messaging. It can handle large volumes of data and provides durability and fault tolerance, making it
+suitable for sending notifications in real-time.
+
+how duplicate event is prevent if consumer is crash or restart without commiting processed events offset in kafka
+To prevent duplicate events in Kafka when a consumer crashes or restarts without committing processed event offsets,
+you can implement the following strategies:
+1. Enable Idempotent Producers: Kafka provides idempotent producers that ensure that messages are delivered exactly
+once, even in the case of retries. This helps prevent duplicate events when a producer sends the same message multiple
+times due to failures.
+2. Use Consumer Groups: Kafka allows consumers to be part of consumer groups. Each consumer in a group processes
+messages from different partitions, ensuring that each message is processed by only one consumer. If a consumer crashes,
+another consumer in the group can take over and continue processing messages without duplicating events.
+3. Implement Offset Management: Consumers can manage offsets manually by committing offsets only after successfully
+processing messages. This way, if a consumer crashes before committing the offset, it can resume processing from the
+last committed offset when it restarts, avoiding duplicate processing of messages
+
+
+how to implement rate limiter as system design so any one can use this
+based on user rate limit to use any api
+
+database
+
+what is difference b/w partition and sharding?
+
+why you have used mongoDB in your project?
+
+
+

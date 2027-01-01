@@ -1,0 +1,117 @@
+Class loader sub system contains three types of class loader.
+1. Boots Trap Class Loader or Primordial Class Loader -> Boots trap classloader is responsible to load core java API
+    classes i.e. classes present in in rt.jar location (jdk/jre/lib/rt.jar) this location is called boots trap class
+    path. boots trap class loader is by default available in JVM it is implemented in native language like c/c++ and
+    not implemented in java.
+2. Extension Class Loader -> Extension class loader is responsible to load classes from ext class path
+    location(jdk/jre/lib/ext/*.jar. extension class loader is child class of boots trap class loader. this class is
+    implemented in java.
+3. Application Class Loader or System Class Loader -> Application classloader is responsible to load classes from
+    application class path. it internally uses environment variable class path. it is child class of extension
+    classloader.
+
+Classloader delegation hierarchy principle
+Whenever JVM come across a particular class first it will check weather the corresponding .class is loaded or not if it
+    is already loaded in method area then JVM will consider that loaded classes. if it is not loaded then JVM request
+    classloader sub system to load that particular class. classloader sub system handover to application class loader
+    application classloader delegate the request to extension class loader which intern delegate the request to bootstrap
+    classloader. then bootstrap classloader search in bootstrap class path if it is available then the corresponding
+    .class loaded by bootstrap classloader if it is not available then bootstrap classloader delegates the request to
+    extension classloader then it will search in extension class path if it is available then it will be loaded other
+    wise extension classloader delegate the request to application classloader. application classloader search in
+    application class path if it available then it will be loaded other wise will get exception No class def error or
+    class not found error
+
+/*
+ * File: src/com/java/practice/classloader/Types Of Class Loader
+ *
+ * Improved documentation for types of class loaders and delegation hierarchy.
+ *
+ * This comment block replaces the plain text file contents with clarified,
+ * corrected and idiomatic explanations suitable for Java developers.
+ *
+ * Key points:
+ * - Three primary class loaders are described: Bootstrap, Extension, and Application (System).
+ * - The parent-delegation model is explained step-by-step.
+ * - Common errors and where they originate are clarified.
+ */
+
+/*
+Original:
+Class loader sub system contains three types of class loader.
+1. Boots Trap Class Loader or Primordial Class Loader -> Boots trap classloader is responsible to load core java API
+    classes i.e. classes present in in rt.jar location (jdk/jre/lib/rt.jar) this location is called boots trap class
+    path. boots trap class loader is by default available in JVM it is implemented in native language like c/c++ and
+    not implemented in java.
+2. Extension Class Loader -> Extension class loader is responsible to load classes from ext class path
+    location(jdk/jre/lib/ext/*.jar. extension class loader is child class of boots trap class loader. this class is
+    implemented in java.
+3. Application Class Loader or System Class Loader -> Application classloader is responsible to load classes from
+    application class path. it internally uses environment variable class path. it is child class of extension
+    classloader.
+*/
+
+// Documentation (improved):
+// The JVM class loader subsystem typically involves three logical loaders:
+//
+// 1) Bootstrap (Primordial) Class Loader
+//    - Loads the core Java platform classes (for example, java.* classes).
+//    - These classes are normally found in the runtime (e.g., `rt.jar` in older JDKs or platform modules).
+//    - Implemented in native code (C/C++) and not represented as a Java object.
+//    - Often called the "bootstrap" class loader or "primordial" class loader.
+//
+// 2) Extension (Platform) Class Loader
+//    - Loads classes from the extension/standard library directories (historically `jre/lib/ext/*`).
+//    - Is a child of the bootstrap class loader.
+//    - Implemented in Java (delegates to bootstrap for core classes).
+//    - In modern JDKs, the concept maps to platform-specific modules and class path separation.
+//
+// 3) Application (System) Class Loader
+//    - Loads application classes from the application's class path (specified via `-cp`, `CLASSPATH`, or build tools).
+//    - Is a child of the extension/platform class loader.
+//    - This is the loader typically used to load user application classes.
+
+/*
+Original:
+Classloader delegation hierarchy principle
+Whenever JVM come across a particular class first it will check weather the corresponding .class is loaded or not if it
+    is already loaded in method area then JVM will consider that loaded classes. if it is not loaded then JVM request
+    classloader sub system to load that particular class. classloader sub system handover to application class loader
+    application classloader delegate the request to extension class loader which intern delegate the request to bootstrap
+    classloader. then bootstrap classloader search in bootstrap class path if it is available then the corresponding
+    .class loaded by bootstrap classloader if it is not available then bootstrap classloader delegates the request to
+    extension classloader then it will search in extension class path if it is available then it will be loaded other
+    wise extension classloader delegate the request to application classloader. application classloader search in
+    application class path if it available then it will be loaded other wise will get exception No class def error or
+    class not found error
+*/
+
+// Documentation (improved):
+// Parent-delegation model (class loader hierarchy):
+// - When the JVM needs to load a class, it first checks if the class is already loaded in the runtime (method area).
+// - If not loaded, the request is delegated to the application's class loader subsystem.
+// - The class loader uses parent delegation: a loader first asks its parent to load the class.
+//   Typical delegation chain: Application (System) -> Extension (Platform) -> Bootstrap.
+//
+// Loading steps (simplified):
+// 1. Request originates from some class loader (often the application class loader).
+// 2. That loader delegates to its parent (extension/platform loader).
+// 3. The parent delegates further to the bootstrap loader.
+// 4. The bootstrap loader attempts to find the class in the bootstrap class path (core runtime).
+//    - If found, bootstrap loads the class and returns it.
+//    - If not found, control returns down: parent loader attempts to find it in its own paths.
+// 5. If no loader finds the class, the original loader tries its own class path.
+// 6. If still not found, the runtime throws a ClassNotFoundException (for dynamic loads) or leads to
+//    NoClassDefFoundError in some linking/runtime contexts.
+//
+// Notes and corrections:
+// - "NoClassDefFoundError" and "ClassNotFoundException" are distinct:
+//    - ClassNotFoundException: thrown when an application explicitly tries to load a class by name and it can't be found.
+//    - NoClassDefFoundError: thrown when the JVM or a class referencing another class fails to find the definition at runtime.
+// - The exact class path locations and loader names evolved across JDK versions (modules in Java 9+), but the parent-delegation
+//   principle remains fundamental.
+//
+// Example (conceptual):
+// - If an application requests `java.lang.String`, the bootstrap loader provides it.
+// - If an application requests a third-party library on the classpath, the application (system) loader loads it,
+//   after delegating to parents which will not find it in core or extension locations.

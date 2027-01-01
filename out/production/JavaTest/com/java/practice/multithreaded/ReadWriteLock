@@ -1,0 +1,10 @@
+private final ReadWriteLock lock = new ReentrantReadWriteLock();
+
+
+1. Lock readLock = lock.readLock();
+This lock is used for method where only reading shared resources and can multiple thread
+simultaneously read with this lock unless write lock is not acquired by any thread.
+
+2. Lock writeLock = lock.writeLock();
+This lock is used for method where updating the shared resources and only one thread can acquired
+this lock at a time other thread for read or write have to wait to release this write lock for it.

@@ -1,0 +1,103 @@
+Q-1) Explain JVM Architecture and JIT compilation workflow.
+
+
+Classloader → memory allocation -
+
+
+Q-2) Write sample code for different types of references to manage memory.
+
+Q-3) Write Java code to create Producer and consumer scenarios using wait and notify method for thread synchronization.
+
+Q-4) Perform basic POST operation using JPA.
+
+EmployeeRepository extend CurdRepository<Employee, Long>{
+Employee save(Employee employee);
+}
+
+EmployeeService{
+@Autowired
+EmployeeRepository employeeRepository;
+
+EmployeResponse saveEmployee(Employee emp){
+  Employee employeeResponse = employeeRep[ository.save(emp);
+
+return remployeResonse;
+}
+
+}
+
+Q-5) Problem Statement: Find the sum of length of unique characters of all substrings in a string.
+—————————————————————
+Description:
+**Input is string and output is an integer
+**First and foremost you need to identify all possible substrings from original string
+**Second, for each substring, you need to identify unique character length. Unique character indicates character appearing only once. If substring is AABCDC, unique character for this substring is 2
+**Finally, you need to sum up the length of unique characters of all substrings, and return that summation as final output
+—————————————————————
+Example:
+Input String: ABA
+Output: 8
+Explanation:
+Substrings> A, B, A, AB, BA, ABA
+A - 1
+B - 1
+A - 1
+AB - 2
+BA - 2
+ABA - 1 (since A is repeated, A is ignored and only B is considered here)
+1+1+1+2+2+1 = 8 (final output)
+
+public static void main(String[] args) {
+   String str = "ABA";
+   int sum=0;
+   for(int i =0;i<str.length();i++){
+       for(int k =i;k<str.length()+1;k++){
+           sum = sum + getSum(str.substring(i,k));
+       }
+   }
+   System.out.println(sum);
+}
+
+private static int getSum(String substring) {
+   int sum =0;
+   Set<Character> set = new HashSet<>();
+   for(char ch: substring.toCharArray()){
+       if(set.add(ch)) {
+           sum++;
+       }
+   }
+   return sum;
+}
+
+
+Q-6) Find middle node of LinkedList in a single pass.
+
+
+Head slow;
+Head fast;
+while(head.fast!=null){
+slow = slow.next();
+fast = fast.next();
+if(fast!=null) fast = fast.next();
+}
+System.out.
+
+
+public static void main(String[] args) {
+   Queue<Integer> queue = new ArrayDeque<>();
+   Queue<Integer> queue2 = new PriorityQueue<>();
+   queue.add(3);
+   queue.add(7);
+   queue.add(4);
+   queue.add(6);
+   System.out.println(queue);
+
+   for(int i=0;i<queue.size();i++){
+       queue2.add(queue.peek());
+       queue.remove();
+   }
+
+   System.out.println(queue2);
+
+}
+

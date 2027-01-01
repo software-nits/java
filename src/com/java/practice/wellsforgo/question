@@ -1,0 +1,94 @@
+
+//import java.util.concurrent.locks.ReadWriteLock;
+//import java.util.concurrent.locks.ReentrantReadWriteLock;
+
+
+
+    int a = 10;
+    volatile boolean b = false;
+what value will get after update b to true and update a value
+
+implement linked list
+
+
+
+package com.java.test;
+
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Test {
+    static void main() {
+        AtomicInteger atomicInteger = new AtomicInteger(0);
+        atomicInteger.incrementAndGet();
+
+        LinkedList<Integer> linkedList = new LinkedList<>();
+        for (int i = 0; i < 10; i++) linkedList.add(i);
+
+        linkedList.traverse();
+        Node<Integer> node = linkedList.insert(6,2);
+        System.out.println(node);
+    }
+}
+// 1 2 3 4
+class LinkedList<T>{
+    Node<T> head;
+    Node<T> tail;
+
+    public LinkedList() {}
+
+    public Node<T> add(T value){
+        Node<T> node = new Node<>(value);
+        if (head == null) {
+            tail=node;
+            return head = node;
+        }
+        Node<T> temp = head;
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+        temp.next = node;
+        node.previous=temp;
+        tail=temp;
+        return head;
+    }
+    // 1 2 3 4
+    public Node<T> insert(T value, int n){
+        int count =0;
+        Node<T> node = new Node<>(value);
+        if (head == null) {
+            tail=node;
+            return head = node;
+        }
+        Node<T> temp = head;
+        while (temp.next != null && count++<n) {
+            temp = temp.next;
+        }
+        temp.next = node;
+        node.previous=temp;
+        tail=temp;
+        return head;
+    }
+
+    public void traverse(){
+        Node<T> temp = head;
+        while (temp.next != null) {
+            System.out.print(temp.data+", ");
+            temp=temp.next;
+        }
+        System.out.println(temp.data);
+
+        while (temp.previous != null) {
+            System.out.print(temp.data+", ");
+            temp=temp.previous;
+        }
+        System.out.println(temp.data);
+    }
+}
+class Node<T>{
+    T data;
+    Node<T> next;
+    Node<T> previous;
+    public Node(T data){
+        this.data = data;
+    }
+}

@@ -1,0 +1,27 @@
+What is CAP theorem?
+The CAP theorem, also known as Brewer's theorem, is a fundamental principle in distributed systems that states that it
+is impossible for a distributed data store to simultaneously provide all three of the following guarantees:
+1. Consistency (C): Every read receives the most recent write or an error. This means that all nodes in the system see
+the same data at the same time. If a system is consistent, it ensures that any read operation will return the latest
+value written to the system.
+2. Availability (A): Every request receives a response, without guarantee that it contains the most recent write. This
+means that the system is always available to respond to requests, even if some nodes are down or unreachable. An
+available system ensures that every request will receive a response, but it may not be the most up-to-date data.
+3. Partition Tolerance (P): The system continues to operate despite arbitrary partitioning due to network failures.
+This means that the system can handle network partitions, where some nodes cannot communicate with others, and still
+continue to function. A partition-tolerant system can maintain its operations even when parts of the network are
+isolated from each other.
+According to the CAP theorem, a distributed system can only guarantee two out of the three properties at any given time.
+This leads to three possible combinations:
+1. CP (Consistency and Partition Tolerance): In this scenario, the system prioritizes consistency and partition
+tolerance over availability. This means that the system will ensure that all nodes have the same data even if it means
+that some requests may not be served during network partitions. Examples of CP systems include traditional relational
+databases like Postgres SQL and MySQL.
+2. AP (Availability and Partition Tolerance): In this scenario, the system prioritizes availability and partition
+tolerance over consistency. This means that the system will always respond to requests, even if it means that some nodes
+may have outdated data during network partitions. Examples of AP systems include NoSQL databases like Cassandra and
+Couchbase.
+3. CA (Consistency and Availability): In this scenario, the system prioritizes consistency and availability over
+partition tolerance. This means that the system will ensure that all nodes have the same data and that it is always
+available to respond to requests, but it will not be able to handle network partitions. Examples of CA systems are rare,
+as most distributed systems must deal with network failures.
